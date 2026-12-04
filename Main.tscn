@@ -15,6 +15,24 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 [sub_resource type="CircleShape2D" id="CircleShape2D_glv2v"]
 radius = 16.0
 
+[sub_resource type="GDScript" id="GDScript_3dxm6"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+func _draw() -> void:
+	var circle := shape as CircleShape2D
+	draw_circle(position,circle.radius,\"Gray\");
+	#draw_polyline(polygon,\"Red\");
+"
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t5mqe"]
 
 [sub_resource type="GDScript" id="GDScript_glv2v"]
@@ -69,22 +87,37 @@ func _draw() -> void:
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uu6xs"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rxg2q"]
-radius = 16.0
-height = 128.0
+[sub_resource type="GDScript" id="GDScript_t5mqe"]
+script/source = "extends CollisionPolygon2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+func _draw() -> void:
+	draw_colored_polygon(polygon,\"Red\");
+	#draw_polyline(polygon,\"Red\");
+"
 
 [node name="Node" type="Node" unique_id=1508357260]
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=2045056393]
-position = Vector2(64, -64)
+position = Vector2(134, -54)
 physics_material_override = SubResource("PhysicsMaterial_glv2v")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=1518592970]
+visible = false
 scale = Vector2(0.25, 0.25)
 texture = SubResource("CompressedTexture2D_uu6xs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=664671807]
 shape = SubResource("CircleShape2D_glv2v")
+script = SubResource("GDScript_3dxm6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=413877521]
 zoom = Vector2(0.5, 0.5)
@@ -177,32 +210,65 @@ physics_material_override = SubResource("PhysicsMaterial_uu6xs")
 script = ExtResource("1_uu6xs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Map/Flipper L" unique_id=2062582265]
+visible = false
 position = Vector2(32, 0)
 scale = Vector2(1, 0.25)
 texture = ExtResource("1_glv2v")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Flipper L" unique_id=220437984]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Flipper L" unique_id=1334388116]
+polygon = PackedVector2Array(-13.209778, -24.300232, -15.910652, 24.328003, 87.37516, 14.476959)
+script = SubResource("GDScript_t5mqe")
+
+[node name="Flipper L2" type="AnimatableBody2D" parent="Map" unique_id=1532146961]
+position = Vector2(-216, -3)
+rotation = 0.55850536
+physics_material_override = SubResource("PhysicsMaterial_uu6xs")
+script = ExtResource("1_uu6xs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Map/Flipper L2" unique_id=1263957714]
+visible = false
 position = Vector2(32, 0)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_rxg2q")
+scale = Vector2(1, 0.25)
+texture = ExtResource("1_glv2v")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Flipper L2" unique_id=1208972079]
+polygon = PackedVector2Array(-13.209778, -24.300232, -15.910652, 24.328003, 87.37516, 14.476959)
+script = SubResource("GDScript_t5mqe")
 
 [node name="Flipper R" type="AnimatableBody2D" parent="Map" unique_id=639036768]
-position = Vector2(128, 20)
+position = Vector2(148, -161)
 rotation = -0.27925268
 physics_material_override = SubResource("PhysicsMaterial_uu6xs")
 script = ExtResource("3_r0du0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Map/Flipper R" unique_id=1904314759]
+visible = false
 position = Vector2(-32, 0)
 scale = Vector2(1, 0.25)
 texture = ExtResource("1_glv2v")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Flipper R" unique_id=476483549]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Flipper R" unique_id=1775480364]
+polygon = PackedVector2Array(23.373672, -23.4664, 37.616623, 21.189362, -71.0337, 19.16275)
+script = SubResource("GDScript_t5mqe")
+
+[node name="Flipper R2" type="AnimatableBody2D" parent="Map" unique_id=2120129259]
+position = Vector2(167, -6)
+rotation = -0.55850536
+physics_material_override = SubResource("PhysicsMaterial_uu6xs")
+script = ExtResource("3_r0du0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Map/Flipper R2" unique_id=168444934]
+visible = false
 position = Vector2(-32, 0)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_rxg2q")
+scale = Vector2(1, 0.25)
+texture = ExtResource("1_glv2v")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Flipper R2" unique_id=220474071]
+polygon = PackedVector2Array(23.373672, -23.4664, 37.616623, 21.189362, -71.0337, 19.16275)
+script = SubResource("GDScript_t5mqe")
 
 [node name="PlanArcadeBombers" type="Sprite2D" parent="." unique_id=787140935]
+visible = false
 z_index = -3
 scale = Vector2(1.66, 1.66)
 texture = ExtResource("5_fos0i")

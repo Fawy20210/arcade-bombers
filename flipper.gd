@@ -12,7 +12,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Left"):
 		#rotate(PI/4);
 		
-		rotation = move_toward(rotation,normalTurn-PI/4,10*delta);
+		rotation = move_toward(rotation,normalTurn-PI/4,20*delta);
 	else:
 		rotation = move_toward(rotation,normalTurn,10*delta);
 		#rotation = normalTurn;

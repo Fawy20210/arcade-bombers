@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://wd8xpb3wd3is"]
+
+[ext_resource type="Script" uid="uid://ce5lul4bb5hea" path="res://alien_ship.gd" id="1_qtdbv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5mqe"]
+size = Vector2(96, 40)
+
+[node name="AlienShip" type="Area2D" unique_id=49039072]
+script = ExtResource("1_qtdbv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1647774029]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_t5mqe")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1840490773]
+color = Color(0, 1, 0, 1)
+polygon = PackedVector2Array(32, 0, 48, -8, 32, -16, 24, -16, 16, -32, 0, -40, -16, -32, -24, -16, -32, -16, -48, -8, -32, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

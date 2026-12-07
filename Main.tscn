@@ -291,5 +291,6 @@ scale = Vector2(1.66, 1.66)
 texture = ExtResource("5_fos0i")
 
 [node name="AlienShip" parent="." unique_id=49039072 instance=ExtResource("8_wkp8b")]
+position = Vector2(122, -539)
 
 [connection signal="body_entered" from="ResetZone" to="ResetZone" method="_on_body_entered"]

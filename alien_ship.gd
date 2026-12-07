@@ -1,15 +1,23 @@
 extends Area2D
 
 
-
+var MaxLeft = -128;
+var MaxRight = 128;
+var StartPosition;
+var MoveRight = true;
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	StartPosition=position;
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if(MoveRight):
+		position.x=move_toward(position.x,StartPosition.x+MaxRight,delta*10);
+	else:
+		position.x=move_toward(position.x,StartPosition.x+MaxLeft,delta*10);
+		
 	
 
 

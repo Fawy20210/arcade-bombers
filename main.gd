@@ -5,6 +5,7 @@ extends Node
 
 func spawnBall():
 	var b = ball.instantiate();
-	b.position = marker.position;
-	add_child(b);
+	b.position = marker.global_position;
+	#add_child(b);
+	call_deferred("add_child",b);
 	

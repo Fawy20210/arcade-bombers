@@ -86,12 +86,18 @@ func _draw() -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctpjl"]
-size = Vector2(64, 20)
+size = Vector2(80, 44.86682)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xb6vf"]
+bounce = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t5mqe"]
+radius = 32.0
 
 [node name="Node" type="Node" unique_id=1508357260 node_paths=PackedStringArray("marker")]
 script = ExtResource("1_03owx")
 ball = ExtResource("2_03owx")
-marker = NodePath("BallSpawn")
+marker = NodePath("Map/BallSpawn")
 
 [node name="ResetZone" type="Area2D" parent="." unique_id=639533947]
 position = Vector2(-30, 568)
@@ -142,11 +148,11 @@ position = Vector2(0, 512)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Map/Map Static" unique_id=1100307837]
 position = Vector2(128, 0)
-polygon = PackedVector2Array(-4, 5, 44, 7, 229, -163, 273, -763, 289, -781, 315, -778, 334, -753, 251, 40, 333, 62, 407, -787, 377, -863, 296, -883, 250, -857, 262, -934, 485, -920, 400, 131, -6, 106, -597, 97, -582, -993, -414, -995, -426, -946, -469, -970, -498, -932, -489, -170, -310, 8, -239, 24, -205, 71, -103, 74, -74, 33)
+polygon = PackedVector2Array(-4, 5, 48, -1, 229, -163, 273, -763, 289, -781, 315, -778, 334, -753, 251, 40, 333, 62, 407, -787, 377, -863, 296, -883, 252, -844, 262, -934, 485, -920, 400, 131, -6, 106, -597, 97, -582, -993, -414, -995, -426, -946, -469, -970, -498, -932, -489, -170, -310, 8, -239, 24, -205, 71, -103, 74, -74, 33)
 script = SubResource("GDScript_fos0i")
 
 [node name="R" type="CollisionPolygon2D" parent="Map/Map Static" unique_id=559961677]
-position = Vector2(128, 0)
+position = Vector2(102, 6)
 polygon = PackedVector2Array(64, -152, 180, -209, 197, -404, 135, -259, 35, -191)
 script = SubResource("GDScript_fos0i")
 
@@ -167,7 +173,7 @@ polygon = PackedVector2Array(23.373672, -23.4664, 37.616623, 21.189362, -71.0337
 script = SubResource("GDScript_t5mqe")
 
 [node name="L" type="CollisionPolygon2D" parent="Map/Map Static" unique_id=336652616]
-position = Vector2(128, 0)
+position = Vector2(95, -1)
 polygon = PackedVector2Array(-241, -132, -225, -183, -316, -250, -365, -408, -367, -211)
 script = SubResource("GDScript_fos0i")
 
@@ -219,6 +225,65 @@ build_mode = 1
 polygon = PackedVector2Array(0, 0, 0, 128, 640, 128, 640, -512, 608, -544, 576, -560, 544, -544, 512, -512, 512, -128, 448, -64, 320, -32)
 script = SubResource("GDScript_glv2v")
 
+[node name="BallSpawn" type="Marker2D" parent="Map" unique_id=1388539855]
+position = Vector2(451, -318)
+
+[node name="BallSpring" type="AnimatableBody2D" parent="Map" unique_id=1853146404]
+position = Vector2(428, -37.00003)
+rotation = 0.08726646
+script = ExtResource("10_wkp8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/BallSpring" unique_id=606280096]
+position = Vector2(-6.1035156e-05, 12.43335)
+shape = SubResource("RectangleShape2D_ctpjl")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/BallSpring" unique_id=422356875]
+polygon = PackedVector2Array(-31.995422, 10.690735, 32.2724, 9.407166, 32.108643, -9.697113, -32.38559, -10.400696)
+
+[node name="BouncerLU" type="StaticBody2D" parent="Map" unique_id=1818098694]
+position = Vector2(-194, -615)
+physics_material_override = SubResource("PhysicsMaterial_xb6vf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/BouncerLU" unique_id=1166273628]
+shape = SubResource("CircleShape2D_t5mqe")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/BouncerLU" unique_id=920822652]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-1, 34, 23, 24, 33, 1, 25, -20, 0, -33, -22, -24, -34, 0, -24, 22)
+
+[node name="BouncerLD" type="StaticBody2D" parent="Map" unique_id=274930584]
+position = Vector2(-110, -444)
+physics_material_override = SubResource("PhysicsMaterial_xb6vf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/BouncerLD" unique_id=1094118831]
+shape = SubResource("CircleShape2D_t5mqe")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/BouncerLD" unique_id=1238017083]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-1, 34, 23, 24, 33, 1, 25, -20, 0, -33, -22, -24, -34, 0, -24, 22)
+
+[node name="BouncerRU" type="StaticBody2D" parent="Map" unique_id=1257760592]
+position = Vector2(246, -605)
+physics_material_override = SubResource("PhysicsMaterial_xb6vf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/BouncerRU" unique_id=1697258636]
+shape = SubResource("CircleShape2D_t5mqe")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/BouncerRU" unique_id=288115451]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-1, 34, 23, 24, 33, 1, 25, -20, 0, -33, -22, -24, -34, 0, -24, 22)
+
+[node name="BouncerRD" type="StaticBody2D" parent="Map" unique_id=881626684]
+position = Vector2(156, -450)
+physics_material_override = SubResource("PhysicsMaterial_xb6vf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/BouncerRD" unique_id=729378852]
+shape = SubResource("CircleShape2D_t5mqe")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/BouncerRD" unique_id=674476311]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-1, 34, 23, 24, 33, 1, 25, -20, 0, -33, -22, -24, -34, 0, -24, 22)
+
 [node name="PlanArcadeBombers" type="Sprite2D" parent="." unique_id=787140935]
 visible = false
 z_index = -3
@@ -226,19 +291,5 @@ scale = Vector2(1.66, 1.66)
 texture = ExtResource("5_fos0i")
 
 [node name="AlienShip" parent="." unique_id=49039072 instance=ExtResource("8_wkp8b")]
-
-[node name="BallSpawn" type="Marker2D" parent="." unique_id=1388539855]
-position = Vector2(451, 194)
-
-[node name="BallSpring" type="AnimatableBody2D" parent="." unique_id=1853146404]
-position = Vector2(428, 461)
-rotation = 0.1134464
-script = ExtResource("10_wkp8b")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BallSpring" unique_id=606280096]
-shape = SubResource("RectangleShape2D_ctpjl")
-
-[node name="Polygon2D" type="Polygon2D" parent="BallSpring" unique_id=422356875]
-polygon = PackedVector2Array(-31.995422, 10.690735, 32.2724, 9.407166, 32.108643, -9.697113, -32.38559, -10.400696)
 
 [connection signal="body_entered" from="ResetZone" to="ResetZone" method="_on_body_entered"]
